@@ -107,7 +107,15 @@ A business-style summary is the wrong shape for a study circle, so the installer
 - every worthwhile point and reflection as full sentences, the teacher named, other participants not;
 - a glossary of the Arabic terms. No tables, no action items.
 
-Pick it from the Template dropdown before *Generate Summary*. Use **Whisper** for the transcription, not Parakeet, or the Arabic never reaches the transcript. Already have Meeting Watcher? Re-running the install command adds the template without changing anything else; or download the file into the templates folder above and restart Meetily.
+Pick it from the Template dropdown before *Generate Summary*. Use **Whisper** for the transcription, not Parakeet, or the Arabic never reaches the transcript.
+
+The template asks for verse references only, never the Arabic text, because summary models (the built-in local one above all) invent Quranic Arabic when asked to recite it. To add the exact Arabic and an English translation of every verse the summary mentions, run [meetily/quran_fill.py](meetily/quran_fill.py) on the copied summary:
+
+```bash
+pbpaste | python3 quran_fill.py > tafsir-notes.md
+```
+
+It fetches each referenced verse (Uthmani text, Saheeh International) from the public api.alquran.cloud; only the verse numbers leave your machine. For a long session the built-in 4B model also compresses heavily. For anything over an hour, set Meetily's summary model to Claude or OpenAI in Settings: it reads the whole transcript and writes at the length the template asks for. Already have Meeting Watcher? Re-running the install command adds the template without changing anything else; or download the file into the templates folder above and restart Meetily.
 
 ## Settings (optional)
 
