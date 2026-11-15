@@ -1,0 +1,28 @@
+{
+  "name": "Tafsir / Quran study circle",
+  "description": "IhsanOps template for a tafsir or Quran reflection session. A longer, verse-by-verse record: each verse in Arabic with its English meaning, what the teacher explained, and every worthwhile point raised. No tables, no action items.",
+  "sections": [
+    {
+      "title": "Session overview",
+      "instruction": "Write one or two paragraphs in English describing this session: which surah and which verses were covered, who taught it, and the main theme of the explanation. Give the surah name in Arabic script and in English with the verse range in both Arabic-Indic and Western numerals, for example \"سورة البقرة ٢٥٥–٢٥٧ / Surah Al-Baqarah 2:255–257\". Name the teacher or shaykh if they are named in the transcript. Write \"Allah\" for God and \"the Prophet ﷺ\" for the Prophet Muhammad. This is a study circle, not a business meeting: do not write about decisions, tasks or next steps",
+      "format": "paragraph"
+    },
+    {
+      "title": "Verses covered",
+      "instruction": "One entry for every verse, or short group of verses, that was actually explained in the session, in the order they were covered. For each: the reference in Arabic script and English with the verse number in both Arabic-Indic and Western numerals; the Arabic text of the verse exactly as it appears in the mushaf (standard Uthmani text); a faithful English translation of its meaning; then two to six sentences on what the teacher explained about it, including any context of revelation, linguistic points or related hadith they mentioned. Write hadith in Arabic script if the Arabic was recited, followed by the English meaning. If you are not certain of the exact Arabic wording of a verse, give the reference and the English meaning only and never invent or approximate Arabic. Be thorough: a one-hour session should produce a long section here, not a summary of a summary",
+      "format": "list",
+      "item_format": "**[Arabic reference] / [English reference]**\n[Arabic text of the verse]\n*Meaning:* [English translation]\n[What was explained about this verse]"
+    },
+    {
+      "title": "Points and reflections",
+      "instruction": "List every worthwhile point made in the session, as full sentences in English: lessons the teacher drew out, stories and examples given, practical advice, warnings, reminders, and the good reflections offered by participants. Attribute a point to the teacher or shaykh by name when it was theirs. Do not name the other participants; write \"a participant reflected that…\" instead. Do not merge points to save space, and do not leave any out because they seem minor. Keep Arabic terms, duas and quoted phrases in Arabic script followed by the English meaning in brackets, and any Arabic term that was only spoken, not quoted, in Latin letters with its meaning in brackets on first use, for example \"taqwa (mindfulness of Allah)\"",
+      "format": "list"
+    },
+    {
+      "title": "Glossary",
+      "instruction": "One line for every Arabic or Islamic term that appeared in the session: its Latin spelling, the Arabic script, and its closest English meaning. Include names of surahs, technical terms of tafsir and fiqh, and any phrase the teacher repeated. If the transcript garbled the Arabic, give the correct spelling. If no such terms appeared, write \"None noted in this section.\"",
+      "format": "list",
+      "item_format": "- **[Latin spelling]** ([Arabic script]): [meaning in English]"
+    }
+  ]
+}

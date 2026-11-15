@@ -68,21 +68,28 @@ if ($meetily) {
     Start-Process 'https://github.com/Zackriya-Solutions/meeting-minutes/releases/latest' | Out-Null
 }
 
-# Summary template: Meetily reads extra templates from %APPDATA%\Meetily\templates.
-# Ours keeps words spoken in another language (Arabic, Urdu, ...) in Latin letters
-# with the English meaning in brackets, and adds a glossary. It replaces the default
-# "Standard Meeting Notes" template; delete the file to go back to Meetily's own.
+# Summary templates: Meetily reads extra templates from %APPDATA%\Meetily\templates.
+#   standard_meeting     replaces Meetily's default: keeps words spoken in another
+#                        language (Arabic, Urdu, ...) with the English meaning, adds a glossary
+#   tafsir_study_circle  verse-by-verse notes for a Quran / tafsir session, Arabic + English
+# Delete a file to go back to Meetily's own; Meetily lists the rest automatically.
 $Templates = Join-Path $env:APPDATA 'Meetily\templates'
 try {
     New-Item -ItemType Directory -Path $Templates -Force | Out-Null
-    $tmp = Join-Path $Templates 'standard_meeting.json.tmp'
-    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/$Repo/$Branch/meetily/standard_meeting.json" -OutFile $tmp -UseBasicParsing
-    $null = Get-Content $tmp -Raw | ConvertFrom-Json
-    Move-Item -Path $tmp -Destination (Join-Path $Templates 'standard_meeting.json') -Force
-    Ok 'Summary template installed (keeps Arabic and other non-English terms, adds a glossary)'
+    foreach ($tpl in @('standard_meeting', 'tafsir_study_circle')) {
+        $tmp = Join-Path $Templates "$tpl.json.tmp"
+        try {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/$Repo/$Branch/meetily/$tpl.json" -OutFile $tmp -UseBasicParsing
+            $null = Get-Content $tmp -Raw | ConvertFrom-Json
+            Move-Item -Path $tmp -Destination (Join-Path $Templates "$tpl.json") -Force
+            Ok "Summary template installed: $tpl"
+        } catch {
+            Remove-Item -Path $tmp -ErrorAction SilentlyContinue
+            Warn "Couldn't install the $tpl template - Meetily will use its own. Not a problem."
+        }
+    }
 } catch {
-    Remove-Item -Path (Join-Path $Templates 'standard_meeting.json.tmp') -ErrorAction SilentlyContinue
-    Warn "Couldn't install the summary template - Meetily will use its own. Not a problem."
+    Warn "Couldn't create the Meetily templates folder - Meetily will use its own templates. Not a problem."
 }
 
 # ---- 4. Start in the background --------------------------------------------

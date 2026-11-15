@@ -71,20 +71,23 @@ else
   open "https://github.com/Zackriya-Solutions/meeting-minutes/releases/latest" || true
 fi
 
-# Summary template: Meetily reads extra templates from this folder. Ours keeps
-# words spoken in another language (Arabic, Urdu, …) in Latin letters with the
-# English meaning in brackets, and adds a glossary. It replaces the default
-# "Standard Meeting Notes" template; delete the file to go back to Meetily's own.
+# Summary templates: Meetily reads extra templates from this folder.
+#   standard_meeting     replaces Meetily's default: keeps words spoken in another
+#                        language (Arabic, Urdu, …) with the English meaning, adds a glossary
+#   tafsir_study_circle  verse-by-verse notes for a Quran / tafsir session, Arabic + English
+# Delete a file to go back to Meetily's own; Meetily lists the rest automatically.
 TEMPLATES="$HOME/Library/Application Support/Meetily/templates"
 mkdir -p "$TEMPLATES"
-if curl -fsSL "$BASE/meetily/standard_meeting.json" -o "$TEMPLATES/standard_meeting.json.tmp" \
-   && grep -q '"sections"' "$TEMPLATES/standard_meeting.json.tmp"; then
-  mv "$TEMPLATES/standard_meeting.json.tmp" "$TEMPLATES/standard_meeting.json"
-  ok "Summary template installed (keeps Arabic and other non-English terms, adds a glossary)"
-else
-  rm -f "$TEMPLATES/standard_meeting.json.tmp"
-  warn "Couldn't install the summary template — Meetily will use its own. Not a problem."
-fi
+for tpl in standard_meeting tafsir_study_circle; do
+  if curl -fsSL "$BASE/meetily/$tpl.json" -o "$TEMPLATES/$tpl.json.tmp" \
+     && grep -q '"sections"' "$TEMPLATES/$tpl.json.tmp"; then
+    mv "$TEMPLATES/$tpl.json.tmp" "$TEMPLATES/$tpl.json"
+    ok "Summary template installed: $tpl"
+  else
+    rm -f "$TEMPLATES/$tpl.json.tmp"
+    warn "Couldn't install the $tpl template — Meetily will use its own. Not a problem."
+  fi
+done
 
 # ---- 4. Start in the background --------------------------------------------
 bold "4/4 Starting Meeting Watcher"

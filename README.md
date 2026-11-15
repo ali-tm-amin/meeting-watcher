@@ -98,6 +98,17 @@ It works with whatever summary model you picked in Meetily (built-in, Ollama, Cl
 
 The template is one file: [meetily/standard_meeting.json](meetily/standard_meeting.json). It lives in `~/Library/Application Support/Meetily/templates/` on Mac and `%APPDATA%\Meetily\templates\` on Windows. Edit it to suit your calls (restart Meetily afterwards), or delete it to get Meetily's original template back. To add your own templates, drop more `.json` files in the same folder; Meetily lists them automatically.
 
+### Quran and tafsir sessions
+
+A business-style summary is the wrong shape for a study circle, so the installer also adds **Tafsir / Quran study circle** to the Template dropdown ([meetily/tafsir_study_circle.json](meetily/tafsir_study_circle.json)). It is longer and verse by verse:
+
+- the surah and verse references in Arabic and English, numbers in both scripts;
+- each verse in Arabic as in the mushaf, then its English meaning, then what the teacher explained;
+- every worthwhile point and reflection as full sentences, the teacher named, other participants not;
+- a glossary of the Arabic terms. No tables, no action items.
+
+Pick it from the Template dropdown before *Generate Summary*. Use **Whisper** for the transcription, not Parakeet, or the Arabic never reaches the transcript. Already have Meeting Watcher? Re-running the install command adds the template without changing anything else; or download the file into the templates folder above and restart Meetily.
+
 ## Settings (optional)
 
 Mac: create `~/meeting-watcher/config` to change the defaults, for example:

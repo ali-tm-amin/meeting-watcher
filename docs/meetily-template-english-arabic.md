@@ -45,4 +45,4 @@ The template can only explain words that reached the transcript. Parakeet, Meeti
 
 ## Changing it
 
-Edit the JSON, save, quit and reopen Meetily. To go back to Meetily's own template, delete the file. To add a second template instead of replacing the default, give the file a different name, for example `khutbah_notes.json`; it appears in the dropdown as a separate choice.
+Edit the JSON, save, quit and reopen Meetily. To go back to Meetily's own template, delete the file. To add a second template instead of replacing the default, give the file a different name; it appears in the dropdown as a separate choice. The installer ships one such extra: [tafsir_study_circle.json](../meetily/tafsir_study_circle.json), verse-by-verse notes for a Quran study circle with the Arabic and the English meaning of each verse and no tables. Copy it under a new name as the starting point for your own, for example `khutbah_notes.json`.
